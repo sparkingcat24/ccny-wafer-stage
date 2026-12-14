@@ -176,3 +176,12 @@ h1{font-size:clamp(2.1rem,10.1vw,4.25rem);margin:1rem 0;white-space:normal;line-
 }
 @media(max-width:349px){.report{padding:0 .35rem}.brand img{display:none}.actions .button svg,.specs svg{display:none}.views button svg{display:none}.teamGrid ul{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+button.inline{text-decoration:underline;text-underline-offset:4px}
+#brief{width:min(92vw,650px);max-height:88dvh}
+#brief .dialogTop{position:sticky;top:0;z-index:1;padding-inline:1.5rem}
+#brief article{padding:clamp(1.35rem,4vw,2.5rem)}
+#brief h2{font-size:clamp(2rem,4vw,2.6rem);margin-bottom:1rem}
+#brief h3{font-size:1.18rem;letter-spacing:-.02em;margin:1.25rem 0 .38rem;color:var(--purple)}
+#brief p{color:var(--muted);line-height:1.56}
+.closing p{max-width:50em}

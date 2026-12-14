@@ -158,7 +158,8 @@ const tests=[
  [['Camera on',147,'The camera loop began correcting the wafer position at 4.3 s.'],['Camera off',146,'The wafer mark remained offset even when the carriage reached its target.']]]
 ];
 choices($('#tests'),tests,([name,title,body,page,images])=>{
-  $('#findings').innerHTML='<h3>'+title+'</h3><p>'+body+'</p><div class="options"></div><a class="inline" target="_blank" rel="noopener" href="final-report.pdf#page='+page+'">See the original plots in the report</a>';
+  $('#findings').innerHTML='<h3>'+title+'</h3><p>'+body+'</p><div class="options"></div><button class="inline" id="expandPlot">Enlarge plot</button>';
+  $('#expandPlot').onclick=()=>$('#plot .art').click();
   choices($('#findings .options'),images,([label,id,caption])=>showFigure('#plot',id,caption));
 });
 
@@ -172,10 +173,15 @@ function draw(i){
   const [name,id,page]=sheets[i];
   select.selectedIndex=i;
   $('#count').textContent=(i+1)+' of '+sheets.length;
-  $('#appendix').href='final-report.pdf#page='+page;
-  showFigure('#drawing',id,name+' · Appendix '+String.fromCharCode(65+i));
+  showFigure('#drawing',id,name+' · Engineering drawing');
 }
 select.onchange=()=>draw(select.selectedIndex);
 $('#prev').onclick=()=>draw(select.selectedIndex-1);
 $('#next').onclick=()=>draw(select.selectedIndex+1);
 draw(0);
+
+$('#expandSheet').onclick=()=>$('#drawing .art').click();
+const brief=$('#brief');
+all('[data-brief]').forEach(b=>b.onclick=()=>{brief.showModal();brief.scrollTop=0;});
+$('#brief button').onclick=()=>brief.close();
+brief.onclick=e=>{if(e.target===brief)brief.close()};

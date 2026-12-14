@@ -27,7 +27,7 @@
 <div class="wrap head">
 <a class="brand" href="#overview"><img src="assets/ccny.png" width="60" height="60" alt=""><span>The City College of New York<small>Grove School of Engineering</small></span></a>
 <nav id="navigation" aria-label="Project"><a href="#overview" aria-current="location">Overview</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#drawings">Drawings</a><a href="#team">Team</a></nav>
-<a class="button report" target="_blank" rel="noopener" href="final-report.pdf"><svg><use href="#file"/></svg>Final Report</a>
+<button class="button report" data-brief aria-haspopup="dialog"><svg><use href="#file"/></svg>Project Brief</button>
 <button class="mobile" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
 </div>
 </header>
@@ -76,7 +76,7 @@
 </div>
 <details class="cost"><summary>Estimated prototype cost <strong>$916.00</strong><svg><use href="#plus"/></svg></summary>
 <div class="costs"><div><strong>$577.86</strong>XY motion, electronics, feedback and materials</div><div><strong>$77.14</strong>Rotary axis components</div><div><strong>$261.00</strong>Verification and testing</div></div>
-<p>We based the estimate on the <a target="_blank" rel="noopener" href="final-report.pdf#page=17">cost summary in our report</a>. Fabrication and physical testing are still ahead.</p></details>
+<p>The estimate covers one prototype. Fabrication and physical testing are still ahead.</p></details>
 </section>
 <section id="analysis" class="tint"><div class="wrap section">
 <div class="eyebrow">Engineering analysis</div><h2>How the design performs</h2>
@@ -92,7 +92,7 @@
 <div><p class="lead">We designed the plates and supports for three-axis CNC milling in 6061-T6 aluminum. Keeping critical faces in one setup helps the rails stay parallel.</p>
 <label for="sheet">Select a drawing</label><select id="sheet"></select>
 <div class="browse"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
-<a class="inline" id="appendix" href="final-report.pdf#page=36" target="_blank" rel="noopener">Open in the report</a>
+<button class="inline" id="expandSheet">Enlarge drawing</button>
 </div>
 <div id="drawing" class="visual"></div>
 </div>
@@ -103,9 +103,19 @@
 <ul><li>Satnam Chaudhary</li><li>Joseph McNally</li><li>Adrian Vargas</li><li>Jovi Vazura</li><li>Georgia Shimirwa</li><li>Nicole Zheng</li></ul></div>
 <div><h3>Faculty advisor</h3><p>Professor Ali Sadegh</p><h3>ASML mentor</h3><p>Dr. Subramaniam Chembai Ganesh</p></div></div>
 </div></section>
-<section class="closing"><div class="wrap"><div><h2>Final report</h2><p>See our final report <a target="_blank" rel="noopener" href="final-report.pdf">here</a> for the calculations, circuit diagrams, and full set of drawings.</p></div><a class="button" target="_blank" rel="noopener" href="final-report.pdf"><svg><use href="#file"/></svg>Open Report PDF</a></div></section>
+<section class="closing"><div class="wrap"><div><h2>Next steps</h2><p>We plan to machine the plates, align the rails, and measure how closely the wafer returns to its starting position after repeated moves.</p></div><button class="button" data-brief aria-haspopup="dialog"><svg><use href="#file"/></svg>Project Brief</button></div></section>
 </main>
 <footer class="wrap"><span>The City College of New York · Grove School of Engineering</span><a href="#overview">Back to top</a></footer>
 <dialog aria-labelledby="figureTitle"><div class="dialogTop"><strong id="figureTitle"></strong><button aria-label="Close enlarged figure"><svg><use href="#close"/></svg></button></div><div class="enlarge"><img alt=""></div></dialog>
+<dialog id="brief" aria-labelledby="briefTitle">
+<div class="dialogTop"><strong id="briefTitle">Project brief</strong><button aria-label="Close project brief"><svg><use href="#close"/></svg></button></div>
+<article><div class="eyebrow">ME 47300 / Senior Design I</div>
+<h2>Precision Wafer Positioning Stage</h2>
+<p>How can a stage return a thin silicon wafer to the same position after moving along two axes and rotating? Our team explored that question with guidance from ASML.</p>
+<h3>Design targets</h3><p>The stage must carry a 300 mm wafer, travel 100 mm along each linear axis, and move at 10–25 mm/s. Our repeatability target is 1 mm or less.</p>
+<h3>Our approach</h3><p>Two ball screws drive stacked carriages along parallel guides. A belt drive rotates the chuck. Glass scales measure linear travel, and an encoder tracks the chuck angle.</p>
+<h3>What the simulations showed</h3><p>The carriage plate deflected 0.011 mm under a 248 N load and gravity. In a separate simulation, glass-scale feedback reduced the final position error from 100 µm to 2.4 µm for a 100 mm move with a 0.1% screw lead error.</p>
+<h3>Prototype plan</h3><p>Our estimate is $916 for the prototype and verification equipment. Physical testing will establish whether the assembled stage meets its repeatability target.</p></article>
+</dialog>
 </body>
 </html>
