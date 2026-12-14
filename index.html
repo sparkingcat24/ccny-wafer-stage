@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precision Wafer Positioning Stage | CCNY Senior Design</title>
+<meta name="description" content="Explore the design, drawings and simulations of an XYθ wafer positioning stage by the ME 47300 team at The City College of New York, with mentorship from ASML.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/ccny.png">
+<link rel="preload" href="assets/dm-sans700.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8Z M14 3v5h5M8.5 12h7m-7 4h5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="5"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="graph" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></symbol>
+</svg>
+<a class="skip" href="#overview">Skip to project</a>
+<header>
+<div class="wrap head">
+<a class="brand" href="#overview"><img src="assets/ccny.png" width="60" height="60" alt=""><span>The City College of New York<small>Grove School of Engineering</small></span></a>
+<nav id="navigation" aria-label="Project"><a href="#overview" aria-current="location">Overview</a><a href="#design">Design</a><a href="#analysis">Analysis</a><a href="#drawings">Drawings</a><a href="#team">Team</a></nav>
+<a class="button report" target="_blank" rel="noopener" href="final-report.pdf"><svg><use href="#file"/></svg>Final Report</a>
+<button class="mobile" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
+</div>
+</header>
+<main>
+<section id="overview" aria-label="Project overview">
+<div class="hero">
+<div class="wrap split">
+<div class="intro">
+<div class="eyebrow">ME 47300 <i>/</i> Senior Design I</div>
+<h1>Precision Wafer<br><em>Positioning Stage</em></h1>
+<p>We designed an XYθ stage to move and align a 300&nbsp;mm silicon wafer using two linear axes and a rotating platform.</p>
+<div class="actions"><a href="#design" class="button"><svg><use href="#layers"/></svg>Explore Design</a><a class="button secondary" href="#analysis"><svg><use href="#graph"/></svg>View Analysis</a></div>
+<div class="mentor">Industry mentorship by <img src="assets/asml.png" alt="ASML"></div>
+</div>
+<div class="viewer" role="group" aria-label="Illustrative stage renderings. Select a plus sign for component details.">
+<div class="scene">
+<div class="shadow"></div>
+<img id="model" width="1560" height="1248" fetchpriority="high" src="assets/stage.webp" alt="Illustration of the assembled wafer stage, with two stacked carriages, a rotary chuck and a silicon wafer">
+<div id="pins"></div>
+<div id="note" hidden><button aria-label="Close component note"><svg><use href="#close"/></svg></button><strong></strong><span></span></div>
+</div>
+<div class="views" role="group" aria-label="Model views">
+<button data-model="stage" aria-pressed="true"><svg><use href="#box"/></svg>Assembly</button>
+<button data-model="explode" aria-pressed="false"><svg><use href="#layers"/></svg>Exploded</button>
+<button data-model="top" aria-pressed="false"><svg><use href="#plan"/></svg>Top view</button>
+</div>
+</div>
+</div>
+</div>
+<div class="targets"><div class="wrap specs" aria-label="Design requirements">
+<div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M6 17h36M6 31h36M5 24h38M17 6v36M31 6v36M24 5v38M11 11v26M37 11v26M11 11h26M11 37h26"/></svg><div><strong>300 <small>mm</small></strong>Wafer diameter</div></div>
+<div><svg viewBox="0 0 48 48"><path d="M5 12v-7h7M36 5h7v7M5 36v7h7m24 0h7v-7M24 11v26m-5-21 5-5 5 5m-10 16 5 5 5-5M11 24h26m-21-5-5 5 5 5m16-10 5 5-5 5"/></svg><div><strong>100 × 100 <small>mm</small></strong>XY travel</div></div>
+<div><svg viewBox="0 0 48 48"><path d="M8 37a20 20 0 1 1 32 0H8ZM24 8v5M8 25h4m24 0h4M13 14l3 3M24 26l10-11"/><circle cx="24" cy="26" r="3"/></svg><div><strong>10–25 <small>mm/s</small></strong>Travel speed</div></div>
+<div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/><path d="M24 2v9m0 26v9M2 24h9m26 0h9"/></svg><div><strong>≤ 1 <small>mm</small></strong>Repeatability target</div></div>
+</div></div>
+</section>
+<section class="wrap section" id="design">
+<div class="eyebrow">Mechanical design</div>
+<h2>Inside the stage</h2>
+<div class="designGrid">
+<div><p class="lead">In photolithography, each new pattern must line up with the layers already on the wafer. Our stage demonstrates how to correct both the position and angle of the wafer before exposure.</p>
+<div id="topics"></div>
+<p class="caption">The overview illustrations show how the parts fit together. Use the CAD drawings for dimensions.</p>
+</div>
+<div class="visual" id="mechanism"></div>
+</div>
+<details class="cost"><summary>Estimated prototype cost <strong>$916.00</strong><svg><use href="#plus"/></svg></summary>
+<div class="costs"><div><strong>$577.86</strong>XY motion, electronics, feedback and materials</div><div><strong>$77.14</strong>Rotary axis components</div><div><strong>$261.00</strong>Verification and testing</div></div>
+<p>We based the estimate on the <a target="_blank" rel="noopener" href="final-report.pdf#page=17">cost summary in our report</a>. Fabrication and physical testing are still ahead.</p></details>
+</section>
+<section id="analysis" class="tint"><div class="wrap section">
+<div class="eyebrow">Engineering analysis</div><h2>How the design performs</h2>
+<p class="lead">We used SolidWorks to predict structural deflection and Simulink to study positioning error. The results below come from simulations. We still need to verify them on a physical prototype.</p>
+<div id="tests" class="tabs" role="group" aria-label="Analysis topics"></div>
+<div class="resultGrid">
+<div class="visual" id="plot"></div><div id="findings" aria-live="polite"></div>
+</div></div></section>
+<section class="wrap section" id="drawings">
+<div class="eyebrow">Technical drawings</div>
+<h2>From assembly to parts</h2>
+<div class="drawingGrid">
+<div><p class="lead">We designed the plates and supports for three-axis CNC milling in 6061-T6 aluminum. Keeping critical faces in one setup helps the rails stay parallel.</p>
+<label for="sheet">Select a drawing</label><select id="sheet"></select>
+<div class="browse"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
+<a class="inline" id="appendix" href="final-report.pdf#page=36" target="_blank" rel="noopener">Open in the report</a>
+</div>
+<div id="drawing" class="visual"></div>
+</div>
+</section>
+<section class="tint" id="team"><div class="wrap section">
+<div class="eyebrow">ME 47300 <i>/</i> Senior Design I</div><h2>Project team</h2>
+<div class="teamGrid"><div><h3>Mechanical engineering students</h3>
+<ul><li>Satnam Chaudhary</li><li>Joseph McNally</li><li>Adrian Vargas</li><li>Jovi Vazura</li><li>Georgia Shimirwa</li><li>Nicole Zheng</li></ul></div>
+<div><h3>Faculty advisor</h3><p>Professor Ali Sadegh</p><h3>ASML mentor</h3><p>Dr. Subramaniam Chembai Ganesh</p></div></div>
+</div></section>
+<section class="closing"><div class="wrap"><div><h2>Final report</h2><p>See our final report <a target="_blank" rel="noopener" href="final-report.pdf">here</a> for the calculations, circuit diagrams, and full set of drawings.</p></div><a class="button" target="_blank" rel="noopener" href="final-report.pdf"><svg><use href="#file"/></svg>Open Report PDF</a></div></section>
+</main>
+<footer class="wrap"><span>The City College of New York · Grove School of Engineering</span><a href="#overview">Back to top</a></footer>
+<dialog aria-labelledby="figureTitle"><div class="dialogTop"><strong id="figureTitle"></strong><button aria-label="Close enlarged figure"><svg><use href="#close"/></svg></button></div><div class="enlarge"><img alt=""></div></dialog>
+</body>
+</html>
